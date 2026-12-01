@@ -4,7 +4,7 @@ This project builds Eclipse including the [ADT plugin](https://tools.hana.ondema
 
 ## Current Eclipse release
 
-![Eclipse 2026-6](images/R/splash.png)
+![Eclipse 2026-9](images/R/splash.png)
 
 ## Build
 
