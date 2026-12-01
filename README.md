@@ -95,7 +95,7 @@ The build will only add the ADT plugins. All available ADT plugins will be added
 ```json
 exec: {
   eclipse: {
-    command: 'build\\eclipse\\eclipse.exe -application org.eclipse.equinox.p2.director -repository https://download.eclipse.org/releases/2026-09,https://tools.hana.ondemand.com/latest,https://sap.github.io/abap-cleaner/updatesite,https://fidley.github.io/ADTPluginsUpdateSite/UpdateSite/,https://leuc.de/abapquickfixs4c -installIU com.sap.adt.tools.bopf.devedition.feature.group,com.sap.adt.core.devedition.feature.group,com.sap.adt.tools.hana.devedition.feature.group,com.sap.adt.wda.core.devedition.feature.group,com.sap.adt.pitools.tlf.devedition.feature.group,com.sap.adt.abapcleaner.feature.feature.group,com.abapblog.adt.quickfix.feature.feature.group,com.abapblog.adt.extension.feature.feature.group,de.leuc.adt.quickfix.feature.group -tag AddADT -destination .\\build\\eclipse -profile SDKProfile',
+    command: 'build\\eclipse\\eclipse.exe -application org.eclipse.equinox.p2.director -repository https://download.eclipse.org/releases/2026-09,https://tools.hana.ondemand.com/latest,https://sap.github.io/abap-cleaner/updatesite,https://fidley.github.io/ADTPluginsUpdateSite/UpdateSite/,https://leuc.de/abapquickfixs4c,https://download.eclipse.org/justj/jres/25/updates/release/latest,https://download.eclipse.org/mylyn/updates/release/latest -installIU com.sap.adt.tools.bopf.devedition.feature.group,com.sap.adt.core.devedition.feature.group,com.sap.adt.tools.hana.devedition.feature.group,com.sap.adt.wda.core.devedition.feature.group,com.sap.adt.pitools.tlf.devedition.feature.group,com.sap.adt.abapcleaner.feature.feature.group,com.abapblog.adt.quickfix.feature.feature.group,com.abapblog.adt.extension.feature.feature.group,de.leuc.adt.quickfix.feature.group,org.eclipse.justj.openjdk.hotspot.jre.full.feature.group,org.eclipse.mylyn.tasks.feature.feature.group,org.eclipse.mylyn.context.feature.feature.group,org.eclipse.mylyn.ide.feature.feature.group,org.eclipse.mylyn.wikitext.feature.feature.group -tag AddADT -destination .\\build\\eclipse -profile SDKProfile',
     stdout: true,
     stderr: true
   },
@@ -135,6 +135,8 @@ Eclipse Downloads: https://download.eclipse.org/eclipse/downloads/. Only the nee
 - Update site ABAP Cleaner https://sap.github.io/abap-cleaner/updatesite
 - Update site ABAP Quick Fix, Favorites, Commands https://fidley.github.io/ADTPluginsUpdateSite/UpdateSite/
 - Update site Additional Quick Fixes S4 Conversion https://leuc.de/abapquickfixs4c
+- Update site JustJ https://download.eclipse.org/justj/jres/25/updates/release/latest
+- Update site Mylyn https://download.eclipse.org/mylyn/updates/release/latest
 
 ### ADT feature IDs
 
@@ -145,6 +147,10 @@ The following ADT tools / features will be installed:
 - com.sap.adt.tools.hana.devedition.feature.group
 - com.sap.adt.wda.core.devedition.feature.group
 - com.sap.adt.pitools.tlf.devedition.feature.group
+
+## Java JRE
+
+- org.eclipse.justj.openjdk.hotspot.jre.full.feature.group
 
 ## Additional ADT Plugins
 
@@ -169,6 +175,15 @@ The [DSAG ADT Guide / Leitfaden](https://1dsag.github.io/ADT-Leitfaden/plug-ins/
 ### ABAP Favorites
 
 - ABAP_Favorites_Feature_Project.feature.group
+
+### Mylyn
+
+See Mylyn [release page](https://download.eclipse.org/mylyn/updates/release/latest/index.html) for information about the features.
+
+- Task List: org.eclipse.mylyn.tasks.feature.feature.group
+- Task-Focused interface: org.eclipse.mylyn.context.feature.feature.group
+- Connector Eclipse IDE: org.eclipse.mylyn.ide.feature.feature.group
+- WikiText: org.eclipse.mylyn.wikitext.feature.feature.group
 
 ### (to be added)
 
@@ -216,7 +231,7 @@ p2 Director Application: **eclipsec.exe**
 Command:
 
 ```sh
-build\eclipse\eclipsec.exe -application org.eclipse.equinox.p2.director -repository https://download.eclipse.org/releases/2026-09,https://tools.hana.ondemand.com/latest,https://sap.github.io/abap-cleaner/updatesite,https://fidley.github.io/ADTPluginsUpdateSite/UpdateSite/,https://leuc.de/abapquickfixs4c -installIU com.sap.adt.tools.bopf.devedition.feature.group,com.sap.adt.core.devedition.feature.group,com.sap.adt.tools.hana.devedition.feature.group,com.sap.adt.wda.core.devedition.feature.group,com.sap.adt.pitools.tlf.devedition.feature.group,com.sap.adt.abapcleaner.feature.feature.group,com.abapblog.adt.quickfix.feature.feature.group,com.abapblog.adt.extension.feature.feature.group,de.leuc.adt.quickfix.feature.group,ABAP_Favorites_Feature_Project.feature.group -tag AddADTBundle -destination .\\build\\eclipse -profile SDKProfile -destination .\\build\\eclipse -profile SDKProfile
+build\eclipse\eclipsec.exe -application org.eclipse.equinox.p2.director -repository https://download.eclipse.org/releases/2026-09,https://tools.hana.ondemand.com/latest,https://sap.github.io/abap-cleaner/updatesite,https://fidley.github.io/ADTPluginsUpdateSite/UpdateSite/,https://leuc.de/abapquickfixs4c,https://download.eclipse.org/justj/jres/25/updates/release/latest,https://download.eclipse.org/mylyn/updates/release/latest -installIU com.sap.adt.tools.bopf.devedition.feature.group,com.sap.adt.core.devedition.feature.group,com.sap.adt.tools.hana.devedition.feature.group,com.sap.adt.wda.core.devedition.feature.group,com.sap.adt.pitools.tlf.devedition.feature.group,com.sap.adt.abapcleaner.feature.feature.group,com.abapblog.adt.quickfix.feature.feature.group,com.abapblog.adt.extension.feature.feature.group,de.leuc.adt.quickfix.feature.group,ABAP_Favorites_Feature_Project.feature.group,org.eclipse.justj.openjdk.hotspot.jre.minimal.stripped.feature.group,org.eclipse.mylyn.tasks.feature.feature.group,org.eclipse.mylyn.context.feature.feature.group,org.eclipse.mylyn.ide.feature.feature.group,org.eclipse.mylyn.wikitext.feature.feature.group -tag AddADTBundle -destination .\\build\\eclipse -profile SDKProfile -destination .\\build\\eclipse -profile SDKProfile
 ```
 
 ## Eclipse Profiles
