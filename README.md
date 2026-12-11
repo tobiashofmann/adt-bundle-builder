@@ -19,15 +19,15 @@ The resulting zip file eclipse-dist.zip in the folder ./dist is your (portable) 
 
 ## Use case
 
-SAP developers need as an IDE Eclipse with ADT to be able to develop (modern) SAP applications. Features like CDS or RAP are only available in ADT. The installation of ADT is, however, a manual task. Many times, this task is directed to the SAP developers. Meaning: the SAP developer is responsible of building his own IDE. In managed scenarios, where ADT is provided as a package and installed automtically on the developers laptop, the installations are many times outdated. The same holds true for Citrix environments. The bundling of Eclipse with ADT is a manual task. The people charged with this task do this not regularly, resulting in errors during builds and a long time between shipped ADT versions to the SAP developers. Too often, SAP developers have then work with an outdated ADT in Citrix or on their corporate computer. While Eclipse can be used to update ADT automatically, this often does not work due to proxy restrictions, specially in Citrix environments.
+SAP developers need as an IDE Eclipse with ADT to be able to develop (modern) SAP applications. Features like CDS or RAP are only available in ADT. The installation of ADT is, however, a manual task. Many times, this task is directed to the SAP developers. Meaning: the SAP developer is responsible for building his own IDE. In managed scenarios, where ADT is provided as a package and installed automatically on the developers' laptop, the installations are many times outdated. The same holds true for Citrix environments. The bundling of Eclipse with ADT is a manual task. The people charged with this task do this not regularly, resulting in errors during builds and a long time between shipped ADT versions to the SAP developers. Too often, SAP developers have then work with an outdated ADT in Citrix or on their corporate computer. While Eclipse can be used to update ADT automatically, this often does not work due to proxy restrictions, specially in Citrix environments.
 
 ### Solution
 
-The goal of this project is provide a tool that builds a ADT bundle on top of Eclipse. This should ereduce the manual work involved and allow companies to ship the latest ADT version fast to their SAP developers.
+The goal of this project is providing a tool that builds an ADT bundle on top of Eclipse. This should reduce the manual work involved and allow companies to ship the latest ADT version fast to their SAP developers.
 
 #### Scenario 1
 
-Have a (automatic) build of Eclipse with ADT included that can be used by SAP developers. The resulting ADT bundle is mainly intended to be used on Citrix. It can also provided as an all-in-one bundle to SAP developers for their computers (laptops). With this, SAP developers do not need to build their own ADT via the "official" way of downloading Eclipse and adding ADT manually.
+Have a (automatic) build of Eclipse with ADT included that can be used by SAP developers. The resulting ADT bundle is mainly intended to be used on Citrix. It can also be provided as an all-in-one bundle to SAP developers for their computers (laptops). With this, SAP developers do not need to build their own ADT via the "official" way of downloading Eclipse and adding ADT manually.
 Windows Teams do not have to build their own ADT bundle manually and distribute it to SAP developer laptops. They can use this bundle; either as-is or as a starting point to add additional plugins.
 
 #### Scenario 2
@@ -56,7 +56,7 @@ The build is done by running a set of [GruntJS](https://www.gruntjs.com) plugins
 
 The available Eclipse downloads: <https://download.eclipse.org/eclipse/downloads/>
 
-From there you can select the build: Latest Downloads (eg 4.42) > Platform Runtime Binary > Windows (x86 64‑bit)
+From there you can select the build: Latest Downloads (e.g. 4.42) > Platform Runtime Binary > Windows (x86 64‑bit)
 
 An example URL:
 
@@ -86,7 +86,7 @@ downloadfile: {
 
 ### Plugins
 
-The build will only add the ADT plugins. All available ADT plugins will be added, including e.g. the ones for WebDynpro ABAP development. The plugins to be installed are povided in the exec parameter:
+The build will only add the ADT plugins. All available ADT plugins will be added, including e.g. the ones for WebDynpro ABAP development. The plugins to be installed are provided in the exec parameter:
 
 ```json
 exec: {
@@ -111,9 +111,9 @@ The resulting file eclipse-dist.zip is stored in the folder dist.
 
 ## Detailed build information
 
-The ADT bundle is created using the [Eclipse P2 Director application](https://help.eclipse.org/latest/index.jsp?topic=%2Forg.eclipse.platform.doc.isv%2Fguide%2Fp2_director.html). The build process will instruct the p2 director appplication to connect to the Eclipse update site and to the ADT toooling site to resolve dependencies.
+The ADT bundle is created using the [Eclipse P2 Director application](https://help.eclipse.org/latest/index.jsp?topic=%2Forg.eclipse.platform.doc.isv%2Fguide%2Fp2_director.html). The build process will instruct the p2 director application to connect to the Eclipse update site and to the ADT tooling site to resolve dependencies.
 
-A latest Eclipse Platform Runtime Binary is used as the source for building the ADT bundle.
+The latest Eclipse Platform Runtime Binary is used as the source for building the ADT bundle.
 Eclipse Downloads: <https://download.eclipse.org/eclipse/downloads/>. Only the needed software as indicated by the plugins will be installed.
 
 - Platform features:
@@ -132,7 +132,7 @@ Eclipse Downloads: <https://download.eclipse.org/eclipse/downloads/>. Only the n
 - Update site ABAP Quick Fix, Favorites, Commands <https://fidley.github.io/ADTPluginsUpdateSite/UpdateSite/>
 - Update site Additional Quick Fixes S4 Conversion <https://leuc.de/abapquickfixs4c>
 - Update site JustJ <https://download.eclipse.org/justj/jres/25/updates/release/latest>
-- Update site Mylyn <https://download.eclipse.org/mylyn/updates/release/latest>
+- Update site MyLyn <https://download.eclipse.org/mylyn/updates/release/latest>
 
 ### ADT feature IDs
 
@@ -187,7 +187,7 @@ See Mylyn [release page](https://download.eclipse.org/mylyn/updates/release/late
 
 - Further add-ons can be added manually. If you have a request to get an add-on added to the build process of the ADT bundle builder, please open an issue on the GitHub project page: <https://github.com/tobiashofmann/adt-bundle-builder>
 
-The command to run Eclipse and install ADT is not run by GruntJS. Npm will run the command in a shell. This is because running the command from GruntJS resulted in performance problems or even crashed.
+The command to run Eclipse and install ADT is not run by GruntJS. NPM will run the command in a shell. This is because running the command from GruntJS resulted in performance problems or even crashed.
 
 ## Run individual build steps
 
@@ -216,7 +216,7 @@ npm run cleanup
 
 The time needed to install ADT on the Eclipse Platform Runtime Binary is only a few seconds.
 
-![adt bundle build time](images/adt_bundle_build_time.png)
+![ADT bundle build time](images/adt_bundle_build_time.png)
 
 ## Standalone command
 
@@ -236,6 +236,6 @@ A profile can be provided to eclipsec.exe via parameter -profile: eclipsec.exe -
 
 - Go to folder: eclipse\p2\org.eclipse.equinox.p2.engine\profileRegistry
 - Each folder name is a profile.
-- ![available eclipse profiles](images/eclipse_profiles.png)
+- ![Available Eclipse profiles](images/eclipse_profiles.png)
 
 Example: the available profile for a bare Eclipse Platform edition is SDKProfile
