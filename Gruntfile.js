@@ -1,4 +1,4 @@
-module.exports = function(grunt) {
+module.exports = function (grunt) {
   grunt.initConfig({
     pkg: grunt.file.readJSON('package.json'),
     mkdir: {
@@ -14,7 +14,7 @@ module.exports = function(grunt) {
         overwriteEverytime: true
       },
       files: {
-        'eclipse.zip': 'https://mirror1.hs-esslingen.de/Mirrors/eclipse//eclipse/downloads/drops4/R-4.41-202608281142/eclipse-platform-4.41-win32-win32-x86_64.zip'
+        'eclipse.zip': 'https://ftp.halifax.rwth-aachen.de/eclipse/eclipse/downloads/drops4/R-4.42-202611252300/eclipse-platform-4.42-win32-win32-x86_64.zip'
       }
     },
     unzip: {
@@ -22,21 +22,21 @@ module.exports = function(grunt) {
     },
     zip: {
       'build': {
-          cwd: 'build/eclipse',
-          src: ['build/eclipse/**/*'],
-          dest: 'dist/eclipse-dist.zip',
-          compression: 'DEFLATE',
-          dot: true
+        cwd: 'build/eclipse',
+        src: ['build/eclipse/**/*'],
+        dest: 'dist/eclipse-dist.zip',
+        compression: 'DEFLATE',
+        dot: true
       }
     },
     clean: {
       all: ['dist', 'build', 'downloads'],
-      build : ['build', 'downloads']
+      build: ['build', 'downloads']
     }
   });
 
   grunt.loadNpmTasks('grunt-mkdir');
-  grunt.loadNpmTasks('grunt-downloadfile');  
+  grunt.loadNpmTasks('grunt-downloadfile');
   grunt.loadNpmTasks('grunt-zip');
   grunt.loadNpmTasks('grunt-exec');
   grunt.loadNpmTasks('grunt-contrib-clean');
