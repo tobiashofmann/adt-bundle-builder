@@ -4,7 +4,7 @@ This project builds Eclipse including the [ADT plugin](https://tools.hana.ondema
 
 ## Current Eclipse release
 
-![Eclipse 2026-6](images/R/splash.png)
+![Eclipse 2026-9](images/R/splash.png)
 
 ## Build
 
@@ -42,31 +42,25 @@ The target platform of the ADT bundle is: Windows
 
 The latest LTS release from Node.js should be used. As the build is for Windows, a node version manager (nvm) is recommended to install Node.js. Here are some information on how to install Node.js on Windows:
 
-- https://learn.microsoft.com/de-de/windows/dev-environment/javascript/nodejs-on-windows
-- https://github.com/coreybutler/nvm-windows#installation--upgrades
+- <https://learn.microsoft.com/de-de/windows/dev-environment/javascript/nodejs-on-windows>
+- <https://github.com/coreybutler/nvm-windows#installation--upgrades>
 
 ## Build information
 
-The target is a Windows version of Eclipse and ADT. Therefore, a Windows computer is required to run the build. The build is done by the Eclipse P2 Director. An Eclipse version is used as the foundation for the build. 
+The target is a Windows version of Eclipse and ADT. Therefore, a Windows computer is required to run the build. The build is done by the Eclipse P2 Director. The Eclipse Platform Runtime Binary is used as the foundation for the build.
 
 - [P2 Director](https://help.eclipse.org/latest/index.jsp?topic=%2Forg.eclipse.platform.doc.isv%2Fguide%2Fp2_director.html)
 - [Eclipse Download](https://www.eclipse.org/downloads/packages/)
 
 The build is done by running a set of [GruntJS](https://www.gruntjs.com) plugins. The starting point of the build process is the downloaded Eclipse ZIP. As Eclipse is not offering a default download URL to get the latest version, the URL needs to be provided manually.
 
+The available Eclipse downloads: <https://download.eclipse.org/eclipse/downloads/>
+
+From there you can select the build: Latest Downloads (eg 4.42) > Platform Runtime Binary > Windows (x86 64‑bit)
+
 An example URL:
 
-https://ftp.halifax.rwth-aachen.de/eclipse/technology/epp/downloads/release/2026-09/R/eclipse-jee-2026-09-R-win32-x86_64.zip
-
-From the [download page of Eclipse](https://www.eclipse.org/downloads/packages/) select the Java package.
-
-![Download Eclipse Java package](images/R/image.png)
-
-Click on download and the extract the URL of the file from the download history / URL.
-
-![Download from mirror](images/R/image-1.png)
-
-![Download URL from browser download history](images/R/image-2.png)
+<https://www.eclipse.org/downloads/download.php?file=/eclipse/downloads/drops4/R-4.42-202611252300/eclipse-platform-4.42-win32-win32-x86_64.zip>
 
 ## Configuration
 
@@ -76,7 +70,7 @@ The build configuration can be adjusted by changing the used Eclipse version, or
 
 ### Eclipse
 
-The Eclipse download URL needs to be added as a parameter to the download task in the file Gruntfile.ks
+The Eclipse download URL needs to be added as a parameter to the download task in the file Gruntfile.js
 
 ```json
 downloadfile: {
@@ -85,7 +79,7 @@ downloadfile: {
     overwriteEverytime: true
   },
   files: {
-    'eclipse.zip': 'https://ftp.halifax.rwth-aachen.de/eclipse/technology/epp/downloads/release/2026-09/R/eclipse-jee-2026-09-R-win32-x86_64.zip'
+    'eclipse.zip': 'https://ftp.halifax.rwth-aachen.de/eclipse/eclipse/downloads/drops4/R-4.42-202611252300/eclipse-platform-4.42-win32-win32-x86_64.zip'
   }
 },
 ```
@@ -97,7 +91,7 @@ The build will only add the ADT plugins. All available ADT plugins will be added
 ```json
 exec: {
   eclipse: {
-    command: 'build\\eclipse\\eclipse.exe -application org.eclipse.equinox.p2.director -repository https://download.eclipse.org/releases/2026-09,https://tools.hana.ondemand.com/latest,https://sap.github.io/abap-cleaner/updatesite,https://fidley.github.io/ADTPluginsUpdateSite/UpdateSite/,https://leuc.de/abapquickfixs4c -installIU com.sap.adt.tools.bopf.devedition.feature.group,com.sap.adt.core.devedition.feature.group,com.sap.adt.tools.hana.devedition.feature.group,com.sap.adt.wda.core.devedition.feature.group,com.sap.adt.pitools.tlf.devedition.feature.group,com.sap.adt.abapcleaner.feature.feature.group,com.abapblog.adt.quickfix.feature.feature.group,com.abapblog.adt.extension.feature.feature.group,de.leuc.adt.quickfix.feature.group -tag AddADT -destination .\\build\\eclipse -profile epp.package.jee',
+    command: 'build\\eclipse\\eclipse.exe -application org.eclipse.equinox.p2.director -repository https://download.eclipse.org/releases/2026-12,https://tools.hana.ondemand.com/latest,https://sap.github.io/abap-cleaner/updatesite,https://fidley.github.io/ADTPluginsUpdateSite/UpdateSite/,https://leuc.de/abapquickfixs4c,https://download.eclipse.org/justj/jres/25/updates/release/latest,https://download.eclipse.org/mylyn/updates/release/latest -installIU com.sap.adt.tools.bopf.devedition.feature.group,com.sap.adt.core.devedition.feature.group,com.sap.adt.tools.hana.devedition.feature.group,com.sap.adt.wda.core.devedition.feature.group,com.sap.adt.pitools.tlf.devedition.feature.group,com.sap.adt.abapcleaner.feature.feature.group,com.abapblog.adt.quickfix.feature.feature.group,com.abapblog.adt.extension.feature.feature.group,de.leuc.adt.quickfix.feature.group,org.eclipse.justj.openjdk.hotspot.jre.minimal.stripped.feature.group,org.eclipse.mylyn.tasks.feature.feature.group,org.eclipse.mylyn.context.feature.feature.group,org.eclipse.mylyn.ide.feature.feature.group,org.eclipse.mylyn.wikitext.feature.feature.group -tag AddADT -destination .\\build\\eclipse -profile SDKProfile',
     stdout: true,
     stderr: true
   },
@@ -119,18 +113,26 @@ The resulting file eclipse-dist.zip is stored in the folder dist.
 
 The ADT bundle is created using the [Eclipse P2 Director application](https://help.eclipse.org/latest/index.jsp?topic=%2Forg.eclipse.platform.doc.isv%2Fguide%2Fp2_director.html). The build process will instruct the p2 director appplication to connect to the Eclipse update site and to the ADT toooling site to resolve dependencies.
 
-A latest Eclipse (Java Bundle) is used as the source for building the ADT bundle.
-Eclipse Downloads: https://www.eclipse.org/downloads/packages/
+A latest Eclipse Platform Runtime Binary is used as the source for building the ADT bundle.
+Eclipse Downloads: <https://download.eclipse.org/eclipse/downloads/>. Only the needed software as indicated by the plugins will be installed.
 
-URL for Eclipse JEE: [Mirror 1045](https://www.eclipse.org/downloads/download.php?file=/technology/epp/downloads/release/2026-09/R/eclipse-jee-2026-09-R-win32-x86_64.zip&mirror_id=1045)
+- Platform features:
+
+![Installed platform features](images/Installed_platform_features.png)
+
+- Installation details (example from 2026-12 release)
+
+![Installation details](images/intallation_details.png)
 
 ### Eclipse installation
 
-- Eclipse Update site: 2026-09 - https://download.eclipse.org/releases/2026-09
-- Update site ADT https://tools.hana.ondemand.com/latest
-- Update site ABAP Cleaner https://sap.github.io/abap-cleaner/updatesite
-- Update site ABAP Quick Fix, Favorites, Commands https://fidley.github.io/ADTPluginsUpdateSite/UpdateSite/
-- Update site Additional Quick Fixes S4 Conversion https://leuc.de/abapquickfixs4c
+- Eclipse Update site: 2026-12 - <https://download.eclipse.org/releases/2026-12>
+- Update site ADT <https://tools.hana.ondemand.com/latest>
+- Update site ABAP Cleaner <https://sap.github.io/abap-cleaner/updatesite>
+- Update site ABAP Quick Fix, Favorites, Commands <https://fidley.github.io/ADTPluginsUpdateSite/UpdateSite/>
+- Update site Additional Quick Fixes S4 Conversion <https://leuc.de/abapquickfixs4c>
+- Update site JustJ <https://download.eclipse.org/justj/jres/25/updates/release/latest>
+- Update site Mylyn <https://download.eclipse.org/mylyn/updates/release/latest>
 
 ### ADT feature IDs
 
@@ -141,6 +143,10 @@ The following ADT tools / features will be installed:
 - com.sap.adt.tools.hana.devedition.feature.group
 - com.sap.adt.wda.core.devedition.feature.group
 - com.sap.adt.pitools.tlf.devedition.feature.group
+
+## Java JRE
+
+- org.eclipse.justj.openjdk.hotspot.jre.full.feature.group
 
 ## Additional ADT Plugins
 
@@ -166,11 +172,20 @@ The [DSAG ADT Guide / Leitfaden](https://1dsag.github.io/ADT-Leitfaden/plug-ins/
 
 - ABAP_Favorites_Feature_Project.feature.group
 
+### Mylyn
+
+See Mylyn [release page](https://download.eclipse.org/mylyn/updates/release/latest/index.html) for information about the features.
+
+- Task List: org.eclipse.mylyn.tasks.feature.feature.group
+- Task-Focused interface: org.eclipse.mylyn.context.feature.feature.group
+- Connector Eclipse IDE: org.eclipse.mylyn.ide.feature.feature.group
+- WikiText: org.eclipse.mylyn.wikitext.feature.feature.group
+
 ### (to be added)
 
 (further add-ons)
 
-- Further add-ons can be added manually. If you have a request to get an add-on added to the build process of the ADT bundle builder, please open an issue on the GitHub project page: https://github.com/tobiashofmann/adt-bundle-builder
+- Further add-ons can be added manually. If you have a request to get an add-on added to the build process of the ADT bundle builder, please open an issue on the GitHub project page: <https://github.com/tobiashofmann/adt-bundle-builder>
 
 The command to run Eclipse and install ADT is not run by GruntJS. Npm will run the command in a shell. This is because running the command from GruntJS resulted in performance problems or even crashed.
 
@@ -199,6 +214,10 @@ npm run zip
 npm run cleanup
 ```
 
+The time needed to install ADT on the Eclipse Platform Runtime Binary is only a few seconds.
+
+![adt bundle build time](images/adt_bundle_build_time.png)
+
 ## Standalone command
 
 Running the complete build process is not necessary. Given that an Eclipse version is available, the P2 director application can be run separately. The command used to add ADT to the Eclipse installation is given here. This is the same command used by the npm task.
@@ -208,5 +227,15 @@ p2 Director Application: **eclipsec.exe**
 Command:
 
 ```sh
-build\eclipse\eclipsec.exe -application org.eclipse.equinox.p2.director -repository https://download.eclipse.org/releases/2026-09,https://tools.hana.ondemand.com/latest,https://sap.github.io/abap-cleaner/updatesite,https://fidley.github.io/ADTPluginsUpdateSite/UpdateSite/,https://leuc.de/abapquickfixs4c -installIU com.sap.adt.tools.bopf.devedition.feature.group,com.sap.adt.core.devedition.feature.group,com.sap.adt.tools.hana.devedition.feature.group,com.sap.adt.wda.core.devedition.feature.group,com.sap.adt.pitools.tlf.devedition.feature.group,com.sap.adt.abapcleaner.feature.feature.group,com.abapblog.adt.quickfix.feature.feature.group,com.abapblog.adt.extension.feature.feature.group,de.leuc.adt.quickfix.feature.group,ABAP_Favorites_Feature_Project.feature.group -tag AddADTBundle -destination .\\build\\eclipse -profile epp.package.jee -destination .\\build\\eclipse -profile epp.package.jee
+build\eclipse\eclipsec.exe -application org.eclipse.equinox.p2.director -repository https://download.eclipse.org/releases/2026-12,https://tools.hana.ondemand.com/latest,https://sap.github.io/abap-cleaner/updatesite,https://fidley.github.io/ADTPluginsUpdateSite/UpdateSite/,https://leuc.de/abapquickfixs4c,https://download.eclipse.org/justj/jres/25/updates/release/latest,https://download.eclipse.org/mylyn/updates/release/latest -installIU com.sap.adt.tools.bopf.devedition.feature.group,com.sap.adt.core.devedition.feature.group,com.sap.adt.tools.hana.devedition.feature.group,com.sap.adt.wda.core.devedition.feature.group,com.sap.adt.pitools.tlf.devedition.feature.group,com.sap.adt.abapcleaner.feature.feature.group,com.abapblog.adt.quickfix.feature.feature.group,com.abapblog.adt.extension.feature.feature.group,de.leuc.adt.quickfix.feature.group,ABAP_Favorites_Feature_Project.feature.group,org.eclipse.justj.openjdk.hotspot.jre.minimal.stripped.feature.group,org.eclipse.mylyn.tasks.feature.feature.group,org.eclipse.mylyn.context.feature.feature.group,org.eclipse.mylyn.ide.feature.feature.group,org.eclipse.mylyn.wikitext.feature.feature.group -tag AddADTBundle -destination .\\build\\eclipse -profile SDKProfile -destination .\\build\\eclipse -profile SDKProfile
 ```
+
+## Eclipse Profiles
+
+A profile can be provided to eclipsec.exe via parameter -profile: eclipsec.exe -profile SDKProfile. To get a list of available profiles that can be used for eclipsec.exe:
+
+- Go to folder: eclipse\p2\org.eclipse.equinox.p2.engine\profileRegistry
+- Each folder name is a profile.
+- ![available eclipse profiles](images/eclipse_profiles.png)
+
+Example: the available profile for a bare Eclipse Platform edition is SDKProfile

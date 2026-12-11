@@ -2,6 +2,7 @@ build/
 dist/
 downloads/
 eclipse-dist/
+.DS_Store
 
 # Logs
 logs
